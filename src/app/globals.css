@@ -1,0 +1,15 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+/*
+ * Frontier Signal design system.
+ * Ported verbatim from the compiled stylesheet of
+ * https://frontier-signal-seven.vercel.app (build dpl_GF6XNSmhA4dVDeSVK2dNnwPMABos).
+ * Contains the site's :root design tokens, base element styles, every custom
+ * component class, all media queries and keyframes. Kept unmodified on purpose:
+ * the clone renders the same DOM structure / class names, so fidelity is exact.
+ */
+@import "./frontier.css";
+
+/* Readability + unified digest template overrides (+2px type scale). */
+@import "./readability.css";

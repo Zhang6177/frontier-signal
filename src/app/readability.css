@@ -1,0 +1,173 @@
+/*
+ * Readability layer for the Frontier Signal clone.
+ * Sits on top of the verbatim-ported frontier.css: bumps small text by ~2px,
+ * strengthens hierarchy, and styles the unified paper digest template.
+ * Visual identity (colors, borders, shadows, radii, layout) is unchanged.
+ */
+
+/* ---------- Top strip / header / nav ---------- */
+.top-strip { font-size: 11px; }
+.site-header nav a { font-size: 14px; }
+.refresh-button { font-size: 13px; }
+.mobile-nav a { font-size: 12px; }
+
+/* ---------- Hero ---------- */
+.eyebrow { font-size: 12px; }
+.hero-copy > p { font-size: 19px; line-height: 1.8; }
+.primary-button, .secondary-button { font-size: 14px; }
+.hero-brief span { font-size: 10px; }
+.hero-brief strong { font-size: 15px; }
+.hero-brief small { font-size: 11px; }
+.queue-heading span { font-size: 10px; }
+.queue-heading b { font-size: 10px; }
+.queue-paper b { font-size: 10px; }
+.queue-paper strong { font-size: 15px; line-height: 1.4; }
+.queue-paper small { font-size: 11px; }
+
+/* ---------- Section headings ---------- */
+.section-index { font-size: 12px; }
+.section-heading h2 { font-size: clamp(36px, 4.2vw, 60px); }
+.section-heading > p { font-size: 13px; }
+
+/* ---------- Daily brief ---------- */
+.history-control { font-size: 11px; }
+.sync-status { font-size: 12px; }
+.radar-status-grid span { font-size: 10px; }
+.radar-status-grid strong { font-size: 27px; }
+.radar-status-grid small { font-size: 10px; line-height: 1.5; }
+.change-strip > span { font-size: 11px; }
+.change-strip small { font-size: 10px; }
+.change-strip button { font-size: 10px; }
+
+/* ---------- Trends ---------- */
+.research-signal-details > summary p { font-size: 13px; }
+.trend-wait b { font-size: 13px; }
+.trend-wait p { font-size: 12px; }
+.chart-head { font-size: 10px; }
+.trend-chart button { font-size: 13px; }
+.trend-chart button span { font-size: 13px; }
+.trend-chart button em { font-size: 12px; }
+.trend-insight p { font-size: 13px; }
+.confidence { font-size: 11px; }
+
+/* ---------- Paper feed: filter bar ---------- */
+.filter-bar select, .filter-bar button { font-size: 12px; }
+.search-box input { font-size: 14px; }
+.topic-tabs button { font-size: 12px; }
+.result-line { font-size: 11px; }
+
+/* ---------- Paper card core ---------- */
+.paper-meta { font-size: 11px; }
+.paper-main h3 { font-size: clamp(22px, 2.3vw, 31px); line-height: 1.22; }
+.paper-summary { font-size: 15px; line-height: 1.8; }
+.paper-summary > span { margin-right: 8px; }
+.progressive-tabs b { font-size: 13px; }
+.progressive-tabs span { font-size: 10px; }
+.action-button, .share-button { font-size: 10px; }
+.text-link { font-size: 11px; }
+.empty-state strong { font-size: 26px; }
+.empty-state p { font-size: 14px; }
+
+/* ---------- Unified paper digest template ---------- */
+.paper-digest {
+  border: 1px solid var(--line);
+  border-top: 0;
+  border-radius: 0 0 8px 8px;
+  background: #ffffff75;
+  max-width: 1080px;
+  margin-top: 0;
+  overflow: hidden;
+}
+.digest-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+.digest-row {
+  padding: 15px 20px;
+  border-bottom: 1px solid #e7e6de;
+  min-width: 0;
+}
+.digest-row:nth-child(odd) { border-right: 1px solid #e7e6de; }
+.digest-row.wide {
+  grid-column: 1 / -1;
+  border-right: 0;
+}
+.digest-row:last-child, .digest-grid > .digest-row:nth-last-child(1) { border-bottom: 0; }
+.digest-label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #526159;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  font: 800 10px ui-monospace, SFMono-Regular, Menlo, monospace;
+  margin-bottom: 8px;
+}
+.digest-label:before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 2px;
+  background: var(--ink);
+  flex: none;
+}
+.digest-row.mark .digest-label:before { background: var(--acid); border: 1px solid #a9c22c; }
+.digest-row.value-row { background: #f3f7e6; }
+.digest-row.value-row .digest-label:before { background: var(--green); }
+.digest-row p {
+  color: #3f4e46;
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.75;
+}
+.digest-row ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.digest-row li {
+  position: relative;
+  color: #3f4e46;
+  font-size: 14px;
+  line-height: 1.7;
+  padding-left: 17px;
+}
+.digest-row li + li { margin-top: 7px; }
+.digest-row li:before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 9px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #8cbf40;
+}
+.digest-row.mark li:before { background: var(--acid); border: 1px solid #9db32e; }
+
+/* ---------- FAQ / deep review panels ---------- */
+.agent-faq summary { font-size: 13px; min-height: 54px; }
+.agent-faq p { font-size: 14px; }
+.quick-summary b { font-size: 10px; }
+.quick-summary p, .quick-summary ul { font-size: 14px; }
+.reading-source span { font-size: 10px; }
+.reading-source small { font-size: 10px; }
+.deep-review-lead b, .deep-review-section b, .deep-review-decision b { font-size: 13px; }
+.deep-review-lead p, .deep-review-section p, .deep-review-decision p { font-size: 14px; line-height: 1.75; }
+.deep-review-heading span { font-size: 14px; }
+.deep-review-heading b { font-size: 12px; }
+.insight-list li { font-size: 14px; }
+.paper-chat-title b { font-size: 14px; }
+
+/* ---------- Footer ---------- */
+footer { font-size: 11px; }
+footer > a { font-size: 14px; }
+
+/* ---------- Mobile adjustments ---------- */
+@media (max-width: 760px) {
+  .digest-grid { grid-template-columns: 1fr; }
+  .digest-row:nth-child(odd) { border-right: 0; }
+  .hero-copy > p { font-size: 15px; }
+  .paper-summary { font-size: 14px; }
+  .digest-row p, .digest-row li { font-size: 13px; }
+}
