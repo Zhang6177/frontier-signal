@@ -1,0 +1,56 @@
+name: Deploy to GitHub Pages
+
+# Rebuilds the static export and publishes out/ to the gh-pages branch.
+# Replaces scripts/deploy-pages.sh + the external Hermes cron: pushing a
+# daily snapshot JSON to main (e.g. from the DSH scheduled task) is enough
+# to update https://zhang6177.github.io/frontier-signal/.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pages-deploy
+  cancel-in-progress: false
+
+jobs:
+  build-deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build static export
+        run: npm run build
+
+      - name: Deploy out/ to gh-pages
+        run: |
+          set -euo pipefail
+          test -d out || { echo "::error::out/ not found - run npm run build first"; exit 1; }
+          TMP="$(mktemp -d)"
+          trap 'rm -rf "$TMP"' EXIT
+          git -C "$TMP" init -q
+          git -C "$TMP" symbolic-ref HEAD refs/heads/gh-pages
+          cp -r out/. "$TMP/"
+          touch "$TMP/.nojekyll"
+          git -C "$TMP" add -A
+          git -C "$TMP" -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -q -m "Deploy ${GITHUB_SHA:0:7} to GitHub Pages"
+          git -C "$TMP" push -q -f \
+            "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" gh-pages
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
