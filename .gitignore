@@ -47,3 +47,6 @@ next-env.d.ts
 
 # Local temp files
 temp/
+
+# Daily-digest local settings (may contain an API key) — never commit
+digest-settings.local.json
