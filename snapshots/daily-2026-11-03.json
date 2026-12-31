@@ -1,0 +1,1041 @@
+{
+ "papers": [
+  {
+   "id": "2611.01396",
+   "version": 1,
+   "title": "SpecUltra: A Unified Foundation Model for Heterogeneous Spectral Images",
+   "abstract": "把 HSI/MSI 统一成连续光谱采样基座，4 基准 3 项最优。",
+   "authors": [],
+   "published": "2026-11-03T04:00:00.000Z",
+   "updated": "2026-11-03T04:00:00.000Z",
+   "categories": [
+    "cs.AI",
+    "cs.LG",
+    "cs.CL",
+    "cs.CV"
+   ],
+   "primaryCategory": "cs.AI",
+   "link": "https://arxiv.org/abs/2611.01396",
+   "pdf": "https://arxiv.org/pdf/2611.01396",
+   "announceType": "new",
+   "summary": "把 HSI/MSI 统一成连续光谱采样基座，4 基准 3 项最优。",
+   "topic": "遥感与高光谱",
+   "comments": "",
+   "links": [
+    "https://arxiv.org/abs/2611.01396"
+   ],
+   "hotScore": 96,
+   "scoreParts": {
+    "relevance": 88,
+    "evidence": 70,
+    "noveltyClaim": 84,
+    "actionability": 86,
+    "reliability": 62,
+    "freshness": 96,
+    "personalMatch": 80
+   },
+   "reason": "一次 HSI 预训练即可复用到 MSI，省掉逐传感器重训。",
+   "repository": null,
+   "motivation": "波段数、波长、谱分辨率各不相同，长期无法统一建模。",
+   "coreProblem": "现有模型绑死波段配置；通用 VLM 早期就压缩光谱、丢细节。",
+   "contributions": [
+    "构建 6 传感器、约 20 万样本的 HSI 预训练集 MultiHyper-200K",
+    "提出波长感知 3D RoPE，把空间-光谱坐标编进注意力",
+    "提出 SKT：用 HSI 卷积核切片组合出 MSI 卷积核"
+   ],
+   "innovations": [
+    "把异质影像视为同一连续光谱的离散测量，不当成不同模态",
+    "位置编码用物理波长而非波段序号，可直接跨传感器",
+    "跨光谱粒度不做重采样，改在卷积核参数空间重参数化"
+   ],
+   "method": "3D 卷积切 token + 波长 RoPE；辅助 token 掩码重建预训练；下游用 SKT 把 HSI 基座适配到 MSI。",
+   "results": "Qingpu OA 94.69%（+1.18）、HRSSC 85.73%（+2.71）；SegMunich 82.74 亦最优，EuroSAT 93.74 非最优。",
+   "value": "一次 HSI 预训练即可复用到 MSI，省掉逐传感器重训。",
+   "analysis": {
+    "source": "hermes-cron",
+    "scope": "abstract+introduction",
+    "label": "Hermes 速读",
+    "model": "hermes-daily-report",
+    "promptVersion": "hermes-cron-md-v1",
+    "generatedAt": "2026-11-03T21:30:24.000Z",
+    "keyContribution": "构建 6 传感器、约 20 万样本的 HSI 预训练集 MultiHyper-200K",
+    "agentChange": "3D 卷积切 token + 波长 RoPE；辅助 token 掩码重建预训练；下游用 SKT 把 HSI 基座适配到 MSI。",
+    "selfEvolution": null,
+    "evidence": [
+     "Qingpu OA 94.69%（+1.18）、HRSSC 85.73%（+2.71）；SegMunich 82.74 亦最优，EuroSAT 93.74 非最优。",
+     "位置编码用物理波长而非波段序号，可直接跨传感器",
+     "跨光谱粒度不做重采样，改在卷积核参数空间重参数化"
+    ],
+    "faq": {
+     "problem": "把 HSI/MSI 统一成连续光谱采样基座，4 基准 3 项最优。",
+     "mechanism": "3D 卷积切 token + 波长 RoPE；辅助 token 掩码重建预训练；下游用 SKT 把 HSI 基座适配到 MSI。",
+     "agentChange": "3D 卷积切 token + 波长 RoPE；辅助 token 掩码重建预训练；下游用 SKT 把 HSI 基座适配到 MSI。",
+     "support": "Qingpu OA 94.69%（+1.18）、HRSSC 85.73%（+2.71）；SegMunich 82.74 亦最优，EuroSAT 93.74 非最优。",
+     "rsi": "",
+     "limitation": ""
+    },
+    "limitation": "",
+    "confidence": "medium",
+    "verificationStatus": "abstract-only",
+    "editorialRank": 1,
+    "editorialScore": 96,
+    "editorialTier": "must-read",
+    "recommendationReason": "一次 HSI 预训练即可复用到 MSI，省掉逐传感器重训。"
+   }
+  },
+  {
+   "id": "2611.03382",
+   "version": 1,
+   "title": "ASCoR: Asymmetric Semantic-Spatial Learning for Remote Sensing Domain Generalization",
+   "abstract": "用 SAM3 文本语义 + 冻结稠密双分支做源域 only 域泛化，ISPRS 均值 68.61%。",
+   "authors": [],
+   "published": "2026-11-03T04:00:00.000Z",
+   "updated": "2026-11-03T04:00:00.000Z",
+   "categories": [
+    "cs.AI",
+    "cs.LG",
+    "cs.CL",
+    "cs.CV"
+   ],
+   "primaryCategory": "cs.AI",
+   "link": "https://arxiv.org/abs/2611.03382",
+   "pdf": "https://arxiv.org/pdf/2611.03382",
+   "announceType": "new",
+   "summary": "用 SAM3 文本语义 + 冻结稠密双分支做源域 only 域泛化，ISPRS 均值 68.61%。",
+   "topic": "遥感与高光谱",
+   "comments": "",
+   "links": [
+    "https://arxiv.org/abs/2611.03382"
+   ],
+   "hotScore": 94,
+   "scoreParts": {
+    "relevance": 86,
+    "evidence": 70,
+    "noveltyClaim": 82,
+    "actionability": 84,
+    "reliability": 62,
+    "freshness": 96,
+    "personalMatch": 80
+   },
+   "reason": "证明冻结 SAM3 + 极小适配预算即可跨域，无需目标域数据。",
+   "repository": null,
+   "motivation": "遥感分割只有源域标注，换城市、换传感器即失效。",
+   "coreProblem": "判别过度依赖源域外观；稠密微调又会削掉预训练可迁移性。",
+   "contributions": [
+    "提出 ASCoR：基于 SAM3 的非对称语义-空间双分支框架",
+    "Probe-Once 动态 LoRA，按层分配有界适配预算",
+    "可靠性路由做有界空间修正，仅用源域监督"
+   ],
+   "innovations": [
+    "类名 prompt 充当显式类别参照，不只看源域视觉线索",
+    "同一 SAM3 分两支：一支 LoRA 微调、一支完全冻结",
+    "融合权重随局部可靠性变化且有上界，避免覆盖预训练先验"
+   ],
+   "method": "文本条件分支用类名 prompt 读 SAM3 logits；冻结分支多尺度解码空间表征；轻量路由按可靠度融合。",
+   "results": "ISPRS 六向均值 68.61%（+2.69，EarthAdapter 65.92）；LoveDA/OEM 59.07/47.95/49.38 全第一，可训参数仅 1.61%。",
+   "value": "证明冻结 SAM3 + 极小适配预算即可跨域，无需目标域数据。",
+   "analysis": {
+    "source": "hermes-cron",
+    "scope": "abstract+introduction",
+    "label": "Hermes 速读",
+    "model": "hermes-daily-report",
+    "promptVersion": "hermes-cron-md-v1",
+    "generatedAt": "2026-11-03T21:30:24.000Z",
+    "keyContribution": "提出 ASCoR：基于 SAM3 的非对称语义-空间双分支框架",
+    "agentChange": "文本条件分支用类名 prompt 读 SAM3 logits；冻结分支多尺度解码空间表征；轻量路由按可靠度融合。",
+    "selfEvolution": null,
+    "evidence": [
+     "ISPRS 六向均值 68.61%（+2.69，EarthAdapter 65.92）；LoveDA/OEM 59.07/47.95/49.38 全第一，可训参数仅 1.61%。",
+     "同一 SAM3 分两支：一支 LoRA 微调、一支完全冻结",
+     "融合权重随局部可靠性变化且有上界，避免覆盖预训练先验"
+    ],
+    "faq": {
+     "problem": "用 SAM3 文本语义 + 冻结稠密双分支做源域 only 域泛化，ISPRS 均值 68.61%。",
+     "mechanism": "文本条件分支用类名 prompt 读 SAM3 logits；冻结分支多尺度解码空间表征；轻量路由按可靠度融合。",
+     "agentChange": "文本条件分支用类名 prompt 读 SAM3 logits；冻结分支多尺度解码空间表征；轻量路由按可靠度融合。",
+     "support": "ISPRS 六向均值 68.61%（+2.69，EarthAdapter 65.92）；LoveDA/OEM 59.07/47.95/49.38 全第一，可训参数仅 1.61%。",
+     "rsi": "",
+     "limitation": ""
+    },
+    "limitation": "",
+    "confidence": "medium",
+    "verificationStatus": "abstract-only",
+    "editorialRank": 2,
+    "editorialScore": 94,
+    "editorialTier": "must-read",
+    "recommendationReason": "证明冻结 SAM3 + 极小适配预算即可跨域，无需目标域数据。"
+   }
+  },
+  {
+   "id": "2611.00284",
+   "version": 1,
+   "title": "OCELOT: Planetary-Scale Species Distribution Modeling with Satellite Foundation Embeddings",
+   "abstract": "卫星基础嵌入 + 球谐坐标的 INR 外推做物种分布，NDCG 较坐标-only +51%。",
+   "authors": [],
+   "published": "2026-11-03T04:00:00.000Z",
+   "updated": "2026-11-03T04:00:00.000Z",
+   "categories": [
+    "cs.AI",
+    "cs.LG",
+    "cs.CL",
+    "cs.CV"
+   ],
+   "primaryCategory": "cs.AI",
+   "link": "https://arxiv.org/abs/2611.00284",
+   "pdf": "https://arxiv.org/pdf/2611.00284",
+   "announceType": "new",
+   "summary": "卫星基础嵌入 + 球谐坐标的 INR 外推做物种分布，NDCG 较坐标-only +51%。",
+   "topic": "遥感与高光谱",
+   "comments": "",
+   "links": [
+    "https://arxiv.org/abs/2611.00284"
+   ],
+   "hotScore": 88,
+   "scoreParts": {
+    "relevance": 80,
+    "evidence": 70,
+    "noveltyClaim": 76,
+    "actionability": 78,
+    "reliability": 62,
+    "freshness": 96,
+    "personalMatch": 80
+   },
+   "reason": "给偏远无监测区一个可外推的物种分布先验，免手工气候栅格。",
+   "repository": null,
+   "motivation": "物种记录挤在人类可达区，偏远区传感器需要能外推的地理先验。",
+   "coreProblem": "既有 SDM 只按插值评测，据此断言环境协变量无用；且把出现记录当占据。",
+   "contributions": [
+    "在 20 亿条 GBIF 记录、10 万类群上训练相对出现度 INR",
+    "提出按物种/属/科加性分类学读出，救稀有类群",
+    "建立 600 km 空间块外推协议，并对照三项插值基准"
+   ],
+   "innovations": [
+    "推翻\"协变量无用\"旧结论：旧结论只成立于插值设定",
+    "外推设定下卫星嵌入可直接取代 BioClim 手工气候栅格",
+    "按观测数比例采单元格，梯度稳且数据集压缩 15×"
+   ],
+   "method": "球谐坐标与 AEF 卫星嵌入相加作 INR 输入，亚线性单元格采样，物种/属/科加性读出。",
+   "results": "空间留出 NDCG@500 skill 0.115（坐标-only 0.076，+51%），最难 600 km 尺度 +68%；AEF 单用 0.090，加坐标再 +28%。",
+   "value": "给偏远无监测区一个可外推的物种分布先验，免手工气候栅格。",
+   "analysis": {
+    "source": "hermes-cron",
+    "scope": "abstract+introduction",
+    "label": "Hermes 速读",
+    "model": "hermes-daily-report",
+    "promptVersion": "hermes-cron-md-v1",
+    "generatedAt": "2026-11-03T21:30:24.000Z",
+    "keyContribution": "在 20 亿条 GBIF 记录、10 万类群上训练相对出现度 INR",
+    "agentChange": "球谐坐标与 AEF 卫星嵌入相加作 INR 输入，亚线性单元格采样，物种/属/科加性读出。",
+    "selfEvolution": null,
+    "evidence": [
+     "空间留出 NDCG@500 skill 0.115（坐标-only 0.076，+51%），最难 600 km 尺度 +68%；AEF 单用 0.090，加坐标再 +28%。",
+     "外推设定下卫星嵌入可直接取代 BioClim 手工气候栅格",
+     "按观测数比例采单元格，梯度稳且数据集压缩 15×"
+    ],
+    "faq": {
+     "problem": "卫星基础嵌入 + 球谐坐标的 INR 外推做物种分布，NDCG 较坐标-only +51%。",
+     "mechanism": "球谐坐标与 AEF 卫星嵌入相加作 INR 输入，亚线性单元格采样，物种/属/科加性读出。",
+     "agentChange": "球谐坐标与 AEF 卫星嵌入相加作 INR 输入，亚线性单元格采样，物种/属/科加性读出。",
+     "support": "空间留出 NDCG@500 skill 0.115（坐标-only 0.076，+51%），最难 600 km 尺度 +68%；AEF 单用 0.090，加坐标再 +28%。",
+     "rsi": "",
+     "limitation": ""
+    },
+    "limitation": "",
+    "confidence": "medium",
+    "verificationStatus": "abstract-only",
+    "editorialRank": 3,
+    "editorialScore": 88,
+    "editorialTier": "must-read",
+    "recommendationReason": "给偏远无监测区一个可外推的物种分布先验，免手工气候栅格。"
+   }
+  },
+  {
+   "id": "2611.02096",
+   "version": 1,
+   "title": "EarthJev: Calibrated, Non-Generative Answers to Natural-Language Questions about Sentinel-2 Land Cover",
+   "abstract": "不生成 token、直接读选项概率的 0.8B Sentinel-2 问答，19.9 ms/题。",
+   "authors": [],
+   "published": "2026-11-03T04:00:00.000Z",
+   "updated": "2026-11-03T04:00:00.000Z",
+   "categories": [
+    "cs.AI",
+    "cs.LG",
+    "cs.CL",
+    "cs.CV"
+   ],
+   "primaryCategory": "cs.AI",
+   "link": "https://arxiv.org/abs/2611.02096",
+   "pdf": "https://arxiv.org/pdf/2611.02096",
+   "announceType": "new",
+   "summary": "不生成 token、直接读选项概率的 0.8B Sentinel-2 问答，19.9 ms/题。",
+   "topic": "遥感与高光谱",
+   "comments": "",
+   "links": [
+    "https://arxiv.org/abs/2611.02096"
+   ],
+   "hotScore": 81,
+   "scoreParts": {
+    "relevance": 73,
+    "evidence": 70,
+    "noveltyClaim": 69,
+    "actionability": 71,
+    "reliability": 62,
+    "freshness": 96,
+    "personalMatch": 80
+   },
+   "reason": "毫秒级 + 可校准概率，才撑得起大范围地表覆盖监测。",
+   "repository": null,
+   "motivation": "生成式答封闭题每题都要解码，慢、要反解析、拿不到概率。",
+   "coreProblem": "一次解码只答一题；输出未必是合法选项；置信度需额外反推。",
+   "contributions": [
+    "EarthJev：12 波段单次前向直出选项概率，答案合法由构造保证",
+    "构建 typed CORINE 基准：36,028 题、5 类问法、模板留出",
+    "与同骨干生成式、LoRA 微调 MLLM 做同数据同卡受控对比"
+   ],
+   "innovations": [
+    "把 typed-decision 接口搬到 12 波段多光谱输入上",
+    "加宽视觉编码器输入层并用 RGB 核初始化，其余配方不动",
+    "一图一次编码即可服务该图全部问题，批量仅 42.8 ms"
+   ],
+   "method": "加宽输入层接 12 波段，单位置读选项 letter logits，交叉熵 + Brier 分数联合训练。",
+   "results": "CORINE 86.0%（ECE 0.006），19.9 ms/题，比同骨干生成式快 6.8×；换掉 9 个非 RGB 波段掉 4.5 点。",
+   "value": "毫秒级 + 可校准概率，才撑得起大范围地表覆盖监测。",
+   "analysis": {
+    "source": "hermes-cron",
+    "scope": "abstract+introduction",
+    "label": "Hermes 速读",
+    "model": "hermes-daily-report",
+    "promptVersion": "hermes-cron-md-v1",
+    "generatedAt": "2026-11-03T21:30:24.000Z",
+    "keyContribution": "EarthJev：12 波段单次前向直出选项概率，答案合法由构造保证",
+    "agentChange": "加宽输入层接 12 波段，单位置读选项 letter logits，交叉熵 + Brier 分数联合训练。",
+    "selfEvolution": null,
+    "evidence": [
+     "CORINE 86.0%（ECE 0.006），19.9 ms/题，比同骨干生成式快 6.8×；换掉 9 个非 RGB 波段掉 4.5 点。",
+     "加宽视觉编码器输入层并用 RGB 核初始化，其余配方不动",
+     "一图一次编码即可服务该图全部问题，批量仅 42.8 ms"
+    ],
+    "faq": {
+     "problem": "不生成 token、直接读选项概率的 0.8B Sentinel-2 问答，19.9 ms/题。",
+     "mechanism": "加宽输入层接 12 波段，单位置读选项 letter logits，交叉熵 + Brier 分数联合训练。",
+     "agentChange": "加宽输入层接 12 波段，单位置读选项 letter logits，交叉熵 + Brier 分数联合训练。",
+     "support": "CORINE 86.0%（ECE 0.006），19.9 ms/题，比同骨干生成式快 6.8×；换掉 9 个非 RGB 波段掉 4.5 点。",
+     "rsi": "",
+     "limitation": ""
+    },
+    "limitation": "",
+    "confidence": "medium",
+    "verificationStatus": "abstract-only",
+    "editorialRank": 4,
+    "editorialScore": 81,
+    "editorialTier": "recommended",
+    "recommendationReason": "毫秒级 + 可校准概率，才撑得起大范围地表覆盖监测。"
+   }
+  },
+  {
+   "id": "2611.02512",
+   "version": 1,
+   "title": "Latent Spectral Prompting for Multimodal Hyperspectral Object Tracking",
+   "abstract": "冻结 RGB 跟踪器 + 全帧潜光谱 prompt，HOT2020 AUC 0.704 双数据集最优。",
+   "authors": [],
+   "published": "2026-11-03T04:00:00.000Z",
+   "updated": "2026-11-03T04:00:00.000Z",
+   "categories": [
+    "cs.AI",
+    "cs.LG",
+    "cs.CL",
+    "cs.CV"
+   ],
+   "primaryCategory": "cs.AI",
+   "link": "https://arxiv.org/abs/2611.02512",
+   "pdf": "https://arxiv.org/pdf/2611.02512",
+   "announceType": "new",
+   "summary": "冻结 RGB 跟踪器 + 全帧潜光谱 prompt，HOT2020 AUC 0.704 双数据集最优。",
+   "topic": "遥感与高光谱",
+   "comments": "",
+   "links": [
+    "https://arxiv.org/abs/2611.02512"
+   ],
+   "hotScore": 81,
+   "scoreParts": {
+    "relevance": 73,
+    "evidence": 70,
+    "noveltyClaim": 69,
+    "actionability": 71,
+    "reliability": 62,
+    "freshness": 96,
+    "personalMatch": 80
+   },
+   "reason": "少标注条件下即可把 RGB 时序先验搬进高光谱跟踪。",
+   "repository": null,
+   "motivation": "高光谱标注稀缺，RGB 时序跟踪器又跨不过模态鸿沟。",
+   "coreProblem": "波段选择丢波段相关性；prompt 方案只取目标附近裁剪块。",
+   "contributions": [
+    "提出 SProTrack：解耦时序与光谱的迁移框架",
+    "SSAE 自监督潜码器：Mamba 谱分支 + 卷积空间分支",
+    "潜码按框裁剪后逐层注入，作光谱 prompt"
+   ],
+   "innovations": [
+    "光谱取自整帧场景，而非目标局部 crop",
+    "不动 backbone 权重，靠 prompt 规避小数据过拟合",
+    "逐层调制而非输入端浅层融合，仅训 0.895M 参数"
+   ],
+   "method": "自监督 SSAE（含 DFT 幅度损失）把全帧压成 3 通道潜码，投影后逐层注入冻结 ODTrack。",
+   "results": "HOT2020 DP 0.952 / AUC 0.704（ODTrack 0.693）；HOT2023 ALL 0.906 DP / 0.697 AUC，两个数据集均第一；单卡 43.1 FPS。",
+   "value": "少标注条件下即可把 RGB 时序先验搬进高光谱跟踪。",
+   "analysis": {
+    "source": "hermes-cron",
+    "scope": "abstract+introduction",
+    "label": "Hermes 速读",
+    "model": "hermes-daily-report",
+    "promptVersion": "hermes-cron-md-v1",
+    "generatedAt": "2026-11-03T21:30:24.000Z",
+    "keyContribution": "提出 SProTrack：解耦时序与光谱的迁移框架",
+    "agentChange": "自监督 SSAE（含 DFT 幅度损失）把全帧压成 3 通道潜码，投影后逐层注入冻结 ODTrack。",
+    "selfEvolution": null,
+    "evidence": [
+     "HOT2020 DP 0.952 / AUC 0.704（ODTrack 0.693）；HOT2023 ALL 0.906 DP / 0.697 AUC，两个数据集均第一；单卡 43.1 FPS。",
+     "不动 backbone 权重，靠 prompt 规避小数据过拟合",
+     "逐层调制而非输入端浅层融合，仅训 0.895M 参数"
+    ],
+    "faq": {
+     "problem": "冻结 RGB 跟踪器 + 全帧潜光谱 prompt，HOT2020 AUC 0.704 双数据集最优。",
+     "mechanism": "自监督 SSAE（含 DFT 幅度损失）把全帧压成 3 通道潜码，投影后逐层注入冻结 ODTrack。",
+     "agentChange": "自监督 SSAE（含 DFT 幅度损失）把全帧压成 3 通道潜码，投影后逐层注入冻结 ODTrack。",
+     "support": "HOT2020 DP 0.952 / AUC 0.704（ODTrack 0.693）；HOT2023 ALL 0.906 DP / 0.697 AUC，两个数据集均第一；单卡 43.1 FPS。",
+     "rsi": "",
+     "limitation": ""
+    },
+    "limitation": "",
+    "confidence": "medium",
+    "verificationStatus": "abstract-only",
+    "editorialRank": 5,
+    "editorialScore": 81,
+    "editorialTier": "recommended",
+    "recommendationReason": "少标注条件下即可把 RGB 时序先验搬进高光谱跟踪。"
+   }
+  },
+  {
+   "id": "2611.00478",
+   "version": 1,
+   "title": "Spatial Uncertainty Analytics for Budget-Limited Inspection of Hyperspectral Scenes",
+   "abstract": "用分类器分歧面 + 视场贪心把有限巡检预算分到最值钱的站点。",
+   "authors": [],
+   "published": "2026-11-03T04:00:00.000Z",
+   "updated": "2026-11-03T04:00:00.000Z",
+   "categories": [
+    "cs.AI",
+    "cs.LG",
+    "cs.CL",
+    "cs.CV"
+   ],
+   "primaryCategory": "cs.AI",
+   "link": "https://arxiv.org/abs/2611.00478",
+   "pdf": "https://arxiv.org/pdf/2611.00478",
+   "announceType": "new",
+   "summary": "用分类器分歧面 + 视场贪心把有限巡检预算分到最值钱的站点。",
+   "topic": "遥感与高光谱",
+   "comments": "",
+   "links": [
+    "https://arxiv.org/abs/2611.00478"
+   ],
+   "hotScore": 81,
+   "scoreParts": {
+    "relevance": 73,
+    "evidence": 70,
+    "noveltyClaim": 69,
+    "actionability": 71,
+    "reliability": 62,
+    "freshness": 96,
+    "personalMatch": 80
+   },
+   "reason": "给有限实地预算一条可核查、免训练的选点准则。",
+   "repository": null,
+   "motivation": "高光谱分类图错误沿类别边界聚集，而实地核查只能去少数站点。",
+   "coreProblem": "选点只看单像素置信度，忽略传感器足迹切分；全域打分峰值常落在无标注地表。",
+   "contributions": [
+    "把巡检建模为足迹级不确定度质量最大覆盖问题",
+    "与不确定度无关的采样基线做真值错误对比",
+    "报告深度-广度权衡：无单一策略在所有场景最优"
+   ],
+   "innovations": [
+    "目标不是选样本改模型，而是选站点核验已有模型",
+    "在预先算好的固定不确定度面上规划，而非在线 IPP",
+    "增益来自按整个足迹打分，而非重叠像素去重"
+   ],
+   "method": "由集成分歧得逐像素不确定度 u；贪心最大化 15×15 足迹覆盖的 u 质量，纯 CPU 可算。",
+   "results": "7 个场景；最高不确定度十分位错误密度为全图 2.6–7.9 倍；15 站点覆盖 53.0% 错误（Indian Pines），最佳区域匹配基线 30.7%，合 1.7–18 倍。",
+   "value": "给有限实地预算一条可核查、免训练的选点准则。",
+   "analysis": {
+    "source": "hermes-cron",
+    "scope": "abstract+introduction",
+    "label": "Hermes 速读",
+    "model": "hermes-daily-report",
+    "promptVersion": "hermes-cron-md-v1",
+    "generatedAt": "2026-11-03T21:30:24.000Z",
+    "keyContribution": "把巡检建模为足迹级不确定度质量最大覆盖问题",
+    "agentChange": "由集成分歧得逐像素不确定度 u；贪心最大化 15×15 足迹覆盖的 u 质量，纯 CPU 可算。",
+    "selfEvolution": null,
+    "evidence": [
+     "7 个场景；最高不确定度十分位错误密度为全图 2.6–7.9 倍；15 站点覆盖 53.0% 错误（Indian Pines），最佳区域匹配基线 30.7%，合 1.7–18 倍。",
+     "在预先算好的固定不确定度面上规划，而非在线 IPP",
+     "增益来自按整个足迹打分，而非重叠像素去重"
+    ],
+    "faq": {
+     "problem": "用分类器分歧面 + 视场贪心把有限巡检预算分到最值钱的站点。",
+     "mechanism": "由集成分歧得逐像素不确定度 u；贪心最大化 15×15 足迹覆盖的 u 质量，纯 CPU 可算。",
+     "agentChange": "由集成分歧得逐像素不确定度 u；贪心最大化 15×15 足迹覆盖的 u 质量，纯 CPU 可算。",
+     "support": "7 个场景；最高不确定度十分位错误密度为全图 2.6–7.9 倍；15 站点覆盖 53.0% 错误（Indian Pines），最佳区域匹配基线 30.7%，合 1.7–18 倍。",
+     "rsi": "",
+     "limitation": ""
+    },
+    "limitation": "",
+    "confidence": "medium",
+    "verificationStatus": "abstract-only",
+    "editorialRank": 6,
+    "editorialScore": 81,
+    "editorialTier": "recommended",
+    "recommendationReason": "给有限实地预算一条可核查、免训练的选点准则。"
+   }
+  },
+  {
+   "id": "2611.01682",
+   "version": 1,
+   "title": "Leveraging 2D Foundation Priors for Generalized Category Discovery under Test-Time Adaptation in 3D LiDAR Segmentation",
+   "abstract": "首个 LiDAR GCD-TTA 统一两阶段框架 + 2D 基础先验，10 个 split 中 9 个第一。",
+   "authors": [],
+   "published": "2026-11-03T04:00:00.000Z",
+   "updated": "2026-11-03T04:00:00.000Z",
+   "categories": [
+    "cs.AI",
+    "cs.LG",
+    "cs.CL",
+    "cs.CV"
+   ],
+   "primaryCategory": "cs.AI",
+   "link": "https://arxiv.org/abs/2611.01682",
+   "pdf": "https://arxiv.org/pdf/2611.01682",
+   "announceType": "new",
+   "summary": "首个 LiDAR GCD-TTA 统一两阶段框架 + 2D 基础先验，10 个 split 中 9 个第一。",
+   "topic": "3D 感知与自动驾驶",
+   "comments": "",
+   "links": [
+    "https://arxiv.org/abs/2611.01682"
+   ],
+   "hotScore": 74,
+   "scoreParts": {
+    "relevance": 66,
+    "evidence": 70,
+    "noveltyClaim": 62,
+    "actionability": 64,
+    "reliability": 62,
+    "freshness": 96,
+    "personalMatch": 80
+   },
+   "reason": "一套流程同时适应新环境与发现新类，贴近量产车长期部署。",
+   "repository": null,
+   "motivation": "车载 LiDAR 分割须同时应对域偏移和新类出现，现有工作把两件事拆开做。",
+   "coreProblem": "直接组合 GCD 与 TTA 时，点云语义稀薄导致特征坍缩、伪标签噪声大。",
+   "contributions": [
+    "提出并首次形式化 3D LiDAR 的 GCD-TTA 设定",
+    "几何感知伪标签精炼：距离自适应聚合 + 原型一致约束",
+    "融合 2D 视觉基础模型语义，增厚 3D 特征空间"
+   ],
+   "innovations": [
+    "把 GCD-TTA 作为单一设定提出而非两段拼接",
+    "新类发现改写为最优传输的全局分组",
+    "聚合范围随 LiDAR 测距采样密度自适应，非固定邻域"
+   ],
+   "method": "按几何密度聚合局部特征并出伪标签；最优传输分配新类；2D 基础模型语义与 3D 点特征融合。",
+   "results": "Synth4D→nuScenes split2 All mIoU 48.90 vs 最强基线 SNOPS 36.69（+12.21）；real-to-real 41.97 vs 29.19。",
+   "value": "一套流程同时适应新环境与发现新类，贴近量产车长期部署。",
+   "analysis": {
+    "source": "hermes-cron",
+    "scope": "abstract+introduction",
+    "label": "Hermes 速读",
+    "model": "hermes-daily-report",
+    "promptVersion": "hermes-cron-md-v1",
+    "generatedAt": "2026-11-03T21:30:24.000Z",
+    "keyContribution": "提出并首次形式化 3D LiDAR 的 GCD-TTA 设定",
+    "agentChange": "按几何密度聚合局部特征并出伪标签；最优传输分配新类；2D 基础模型语义与 3D 点特征融合。",
+    "selfEvolution": null,
+    "evidence": [
+     "Synth4D→nuScenes split2 All mIoU 48.90 vs 最强基线 SNOPS 36.69（+12.21）；real-to-real 41.97 vs 29.19。",
+     "新类发现改写为最优传输的全局分组",
+     "聚合范围随 LiDAR 测距采样密度自适应，非固定邻域"
+    ],
+    "faq": {
+     "problem": "首个 LiDAR GCD-TTA 统一两阶段框架 + 2D 基础先验，10 个 split 中 9 个第一。",
+     "mechanism": "按几何密度聚合局部特征并出伪标签；最优传输分配新类；2D 基础模型语义与 3D 点特征融合。",
+     "agentChange": "按几何密度聚合局部特征并出伪标签；最优传输分配新类；2D 基础模型语义与 3D 点特征融合。",
+     "support": "Synth4D→nuScenes split2 All mIoU 48.90 vs 最强基线 SNOPS 36.69（+12.21）；real-to-real 41.97 vs 29.19。",
+     "rsi": "",
+     "limitation": ""
+    },
+    "limitation": "",
+    "confidence": "medium",
+    "verificationStatus": "abstract-only",
+    "editorialRank": 7,
+    "editorialScore": 74,
+    "editorialTier": "skim",
+    "recommendationReason": "一套流程同时适应新环境与发现新类，贴近量产车长期部署。"
+   }
+  },
+  {
+   "id": "2611.01913",
+   "version": 1,
+   "title": "SurgQ-VLM: Question-Conditioned Dual-Stream Compression and Answer-Type-Aware Reinforcement for Surgical Video Question Answering",
+   "abstract": "问题条件化双流压缩 + 答案类型感知 GRPO，手术视频 QA 达 0.779 K-Acc。",
+   "authors": [],
+   "published": "2026-11-03T04:00:00.000Z",
+   "updated": "2026-11-03T04:00:00.000Z",
+   "categories": [
+    "cs.AI",
+    "cs.LG",
+    "cs.CL",
+    "cs.CV"
+   ],
+   "primaryCategory": "cs.AI",
+   "link": "https://arxiv.org/abs/2611.01913",
+   "pdf": "https://arxiv.org/pdf/2611.01913",
+   "announceType": "new",
+   "summary": "问题条件化双流压缩 + 答案类型感知 GRPO，手术视频 QA 达 0.779 K-Acc。",
+   "topic": "医学与手术视觉",
+   "comments": "",
+   "links": [
+    "https://arxiv.org/abs/2611.01913"
+   ],
+   "hotScore": 74,
+   "scoreParts": {
+    "relevance": 66,
+    "evidence": 70,
+    "noveltyClaim": 62,
+    "actionability": 64,
+    "reliability": 62,
+    "freshness": 96,
+    "personalMatch": 80
+   },
+   "reason": "给手术文档与技能评估一个能表达时序、顺序与计数的接口。",
+   "repository": null,
+   "motivation": "手术推理要答时长、顺序、计数，现有手术 VQA 困在单帧封闭标签。",
+   "coreProblem": "与问题无关地压缩片段，先丢掉答案所需的时序证据；五类异构答案被单一标量奖励混同。",
+   "contributions": [
+    "提出 SurgQ-VLM：问题条件化双流压缩器，671 token 预算",
+    "按答案结构分派的 GRPO 奖励族，覆盖 18 个 Q-type",
+    "构建 80,636 QA、五类答案结构的手术视频基准"
+   ],
+   "innovations": [
+    "首个在同一术式内贯通五种答案结构的基准",
+    "奖励按答案结构分派，而非跨数据集归一化成一个标量",
+    "四条 GuideInjector 显式寻址 slow/fast 与局部/全局证据"
+   ],
+   "method": "LoRA 微调 Qwen2.5-VL-7B，接问题条件化 slow/fast 双流压缩，再用结构分派奖励做 GRPO。",
+   "results": "密封 21,840 题上 K-Acc 0.779（SurgVidLM 0.740、zero-shot 0.220），BLEU-4 0.586 vs 0.057；GRPO 再 +2.5 pp。",
+   "value": "给手术文档与技能评估一个能表达时序、顺序与计数的接口。",
+   "analysis": {
+    "source": "hermes-cron",
+    "scope": "abstract+introduction",
+    "label": "Hermes 速读",
+    "model": "hermes-daily-report",
+    "promptVersion": "hermes-cron-md-v1",
+    "generatedAt": "2026-11-03T21:30:24.000Z",
+    "keyContribution": "提出 SurgQ-VLM：问题条件化双流压缩器，671 token 预算",
+    "agentChange": "LoRA 微调 Qwen2.5-VL-7B，接问题条件化 slow/fast 双流压缩，再用结构分派奖励做 GRPO。",
+    "selfEvolution": null,
+    "evidence": [
+     "密封 21,840 题上 K-Acc 0.779（SurgVidLM 0.740、zero-shot 0.220），BLEU-4 0.586 vs 0.057；GRPO 再 +2.5 pp。",
+     "奖励按答案结构分派，而非跨数据集归一化成一个标量",
+     "四条 GuideInjector 显式寻址 slow/fast 与局部/全局证据"
+    ],
+    "faq": {
+     "problem": "问题条件化双流压缩 + 答案类型感知 GRPO，手术视频 QA 达 0.779 K-Acc。",
+     "mechanism": "LoRA 微调 Qwen2.5-VL-7B，接问题条件化 slow/fast 双流压缩，再用结构分派奖励做 GRPO。",
+     "agentChange": "LoRA 微调 Qwen2.5-VL-7B，接问题条件化 slow/fast 双流压缩，再用结构分派奖励做 GRPO。",
+     "support": "密封 21,840 题上 K-Acc 0.779（SurgVidLM 0.740、zero-shot 0.220），BLEU-4 0.586 vs 0.057；GRPO 再 +2.5 pp。",
+     "rsi": "",
+     "limitation": ""
+    },
+    "limitation": "",
+    "confidence": "medium",
+    "verificationStatus": "abstract-only",
+    "editorialRank": 8,
+    "editorialScore": 74,
+    "editorialTier": "skim",
+    "recommendationReason": "给手术文档与技能评估一个能表达时序、顺序与计数的接口。"
+   }
+  },
+  {
+   "id": "2611.03233",
+   "version": 1,
+   "title": "Axion 1.0: Open Agent Foundation Models, Simplified",
+   "abstract": "两段 SFT + RL 的全开放 agent 模型，122B 版 HLE 59.0。",
+   "authors": [],
+   "published": "2026-11-03T04:00:00.000Z",
+   "updated": "2026-11-03T04:00:00.000Z",
+   "categories": [
+    "cs.AI",
+    "cs.LG",
+    "cs.CL",
+    "cs.CV"
+   ],
+   "primaryCategory": "cs.AI",
+   "link": "https://arxiv.org/abs/2611.03233",
+   "pdf": "https://arxiv.org/pdf/2611.03233",
+   "announceType": "new",
+   "summary": "两段 SFT + RL 的全开放 agent 模型，122B 版 HLE 59.0。",
+   "topic": "Agent 与强化学习",
+   "comments": "",
+   "links": [
+    "https://arxiv.org/abs/2611.03233"
+   ],
+   "hotScore": 74,
+   "scoreParts": {
+    "relevance": 66,
+    "evidence": 70,
+    "noveltyClaim": 62,
+    "actionability": 64,
+    "reliability": 62,
+    "freshness": 96,
+    "personalMatch": 80
+   },
+   "reason": "说明强 agent 不必依赖层层叠加的专有流水线。",
+   "repository": null,
+   "motivation": "agent 训练栈越堆越复杂，却说不清哪种成分真的必要。",
+   "coreProblem": "多数\"开放\"模型只放权重，流水线复现不了、增益来源也查不到。",
+   "contributions": [
+    "Axion 1.0：35B/122B 全开放 agent 基础模型",
+    "只留两段 SFT + GRPO，去掉 mid-training、DPO、OPD",
+    "公开数据构造、生成、过滤、校验、prompt 与训练代码"
+   ],
+   "innovations": [
+    "按 base 模型能否解出来筛题，再施加四种加难变换",
+    "工具题由数据库确定性构造，求解期封库且不给答案",
+    "对已校验的中间实体给部分分，支撑长轨迹 RL"
+   ],
+   "method": "先模型感知合成难题练自洽推理，再确定性可验证工具题练检索与计算，最后异步 GRPO。",
+   "results": "HLE 59.0（放开网站 64.8）；FrontierScience Research 66.7 vs GPT-5.6 Sol 63.3；HLE-130 三段累计 40.8→74.6。",
+   "value": "说明强 agent 不必依赖层层叠加的专有流水线。",
+   "analysis": {
+    "source": "hermes-cron",
+    "scope": "abstract+introduction",
+    "label": "Hermes 速读",
+    "model": "hermes-daily-report",
+    "promptVersion": "hermes-cron-md-v1",
+    "generatedAt": "2026-11-03T21:30:24.000Z",
+    "keyContribution": "Axion 1.0：35B/122B 全开放 agent 基础模型",
+    "agentChange": "先模型感知合成难题练自洽推理，再确定性可验证工具题练检索与计算，最后异步 GRPO。",
+    "selfEvolution": null,
+    "evidence": [
+     "HLE 59.0（放开网站 64.8）；FrontierScience Research 66.7 vs GPT-5.6 Sol 63.3；HLE-130 三段累计 40.8→74.6。",
+     "工具题由数据库确定性构造，求解期封库且不给答案",
+     "对已校验的中间实体给部分分，支撑长轨迹 RL"
+    ],
+    "faq": {
+     "problem": "两段 SFT + RL 的全开放 agent 模型，122B 版 HLE 59.0。",
+     "mechanism": "先模型感知合成难题练自洽推理，再确定性可验证工具题练检索与计算，最后异步 GRPO。",
+     "agentChange": "先模型感知合成难题练自洽推理，再确定性可验证工具题练检索与计算，最后异步 GRPO。",
+     "support": "HLE 59.0（放开网站 64.8）；FrontierScience Research 66.7 vs GPT-5.6 Sol 63.3；HLE-130 三段累计 40.8→74.6。",
+     "rsi": "",
+     "limitation": ""
+    },
+    "limitation": "",
+    "confidence": "medium",
+    "verificationStatus": "abstract-only",
+    "editorialRank": 9,
+    "editorialScore": 74,
+    "editorialTier": "skim",
+    "recommendationReason": "说明强 agent 不必依赖层层叠加的专有流水线。"
+   }
+  },
+  {
+   "id": "2611.03618",
+   "version": 1,
+   "title": "Strategist: Evolving Reasoning with Agents",
+   "abstract": "元 agent 把推理策略写成可复用蓝图跨任务累积，30 基准胜 24、成本降 39%。",
+   "authors": [],
+   "published": "2026-11-03T04:00:00.000Z",
+   "updated": "2026-11-03T04:00:00.000Z",
+   "categories": [
+    "cs.AI",
+    "cs.LG",
+    "cs.CL",
+    "cs.CV"
+   ],
+   "primaryCategory": "cs.AI",
+   "link": "https://arxiv.org/abs/2611.03618",
+   "pdf": "https://arxiv.org/pdf/2611.03618",
+   "announceType": "new",
+   "summary": "元 agent 把推理策略写成可复用蓝图跨任务累积，30 基准胜 24、成本降 39%。",
+   "topic": "Agent 与强化学习",
+   "comments": "",
+   "links": [
+    "https://arxiv.org/abs/2611.03618"
+   ],
+   "hotScore": 74,
+   "scoreParts": {
+    "relevance": 66,
+    "evidence": 70,
+    "noveltyClaim": 62,
+    "actionability": 64,
+    "reliability": 62,
+    "freshness": 96,
+    "personalMatch": 80
+   },
+   "reason": "模型以外的\"另一半\"也能自我改进，这是可累积的资产。",
+   "repository": null,
+   "motivation": "agent 的另一半——推理策略——仍靠人手写，做完一个任务经验不留到下一个。",
+   "coreProblem": "已有自动搜索与路由都在单任务内优化，策略无法跨任务累积复用。",
+   "contributions": [
+    "提出 Strategist：跨任务进化推理策略的元 agent",
+    "Strategy Blueprint：统一接口的可执行策略程序",
+    "共享蓝图库，每轮写入测量卡与经验笔记"
+   ],
+   "innovations": [
+    "把\"写-试-改\"变成累积式搜索，而非每任务从零重来",
+    "库里存 blueprint 而非 strategy，剥离任务专属 prompt",
+    "每轮强制三类候选：新写、组合、复用"
+   ],
+   "method": "检索库 → 提 5 个候选 → 真实样本上跑并读 trace → 按准确率与成本改写，蓝图回库。",
+   "results": "30 基准胜 24、平均 74.7 vs 74.0、加权推理成本 −39%；10 个 held-out 任务仅靠检索即 77.8→81.4。",
+   "value": "模型以外的\"另一半\"也能自我改进，这是可累积的资产。",
+   "analysis": {
+    "source": "hermes-cron",
+    "scope": "abstract+introduction",
+    "label": "Hermes 速读",
+    "model": "hermes-daily-report",
+    "promptVersion": "hermes-cron-md-v1",
+    "generatedAt": "2026-11-03T21:30:24.000Z",
+    "keyContribution": "提出 Strategist：跨任务进化推理策略的元 agent",
+    "agentChange": "检索库 → 提 5 个候选 → 真实样本上跑并读 trace → 按准确率与成本改写，蓝图回库。",
+    "selfEvolution": null,
+    "evidence": [
+     "30 基准胜 24、平均 74.7 vs 74.0、加权推理成本 −39%；10 个 held-out 任务仅靠检索即 77.8→81.4。",
+     "库里存 blueprint 而非 strategy，剥离任务专属 prompt",
+     "每轮强制三类候选：新写、组合、复用"
+    ],
+    "faq": {
+     "problem": "元 agent 把推理策略写成可复用蓝图跨任务累积，30 基准胜 24、成本降 39%。",
+     "mechanism": "检索库 → 提 5 个候选 → 真实样本上跑并读 trace → 按准确率与成本改写，蓝图回库。",
+     "agentChange": "检索库 → 提 5 个候选 → 真实样本上跑并读 trace → 按准确率与成本改写，蓝图回库。",
+     "support": "30 基准胜 24、平均 74.7 vs 74.0、加权推理成本 −39%；10 个 held-out 任务仅靠检索即 77.8→81.4。",
+     "rsi": "",
+     "limitation": ""
+    },
+    "limitation": "",
+    "confidence": "medium",
+    "verificationStatus": "abstract-only",
+    "editorialRank": 10,
+    "editorialScore": 74,
+    "editorialTier": "skim",
+    "recommendationReason": "模型以外的\"另一半\"也能自我改进，这是可累积的资产。"
+   }
+  },
+  {
+   "id": "2611.03330",
+   "version": 1,
+   "title": "The SIMPLE Law for Energy Cost of LLM Inference",
+   "abstract": "用架构超参推出推理能耗闭式定律，4 参数一次拟合 R²=0.969。",
+   "authors": [],
+   "published": "2026-11-03T04:00:00.000Z",
+   "updated": "2026-11-03T04:00:00.000Z",
+   "categories": [
+    "cs.AI",
+    "cs.LG",
+    "cs.CL",
+    "cs.CV"
+   ],
+   "primaryCategory": "cs.AI",
+   "link": "https://arxiv.org/abs/2611.03330",
+   "pdf": "https://arxiv.org/pdf/2611.03330",
+   "announceType": "new",
+   "summary": "用架构超参推出推理能耗闭式定律，4 参数一次拟合 R²=0.969。",
+   "topic": "系统与推理效率",
+   "comments": "",
+   "links": [
+    "https://arxiv.org/abs/2611.03330"
+   ],
+   "hotScore": 74,
+   "scoreParts": {
+    "relevance": 66,
+    "evidence": 70,
+    "noveltyClaim": 62,
+    "actionability": 64,
+    "reliability": 62,
+    "freshness": 96,
+    "personalMatch": 80
+   },
+   "reason": "能效从\"事后测量\"变成\"部署前可推导\"，可用于容量规划。",
+   "repository": null,
+   "motivation": "token 是计价单位，但其真实能耗只能部署后再测。",
+   "coreProblem": "最准的能耗模型逐 LLM 拟合，架构被吸进系数里，无法外推到未测模型。",
+   "contributions": [
+    "推导计算与访存复杂度闭式解，覆盖 MHA/GQA",
+    "提出 SIMPLE 四参数定律，显式含 d、L、R 与序列长度",
+    "用它解释规模、GQA 分组、推理预算与 agentic 负载能耗"
+   ],
+   "innovations": [
+    "首次把架构超参写能耗定律，而非吸收进拟合系数",
+    "单组系数跨 13 个 LLM、6 个家族通用，免逐模型校准",
+    "从定律直接解析出每 token 能耗最优的输出长度"
+   ],
+   "method": "prefill 与 decode 分建 KV-cache 项与下一 token 项，用 13 个 dense LLM 的 H100 trace 拟合四参数。",
+   "results": "R²=0.969、MAPE 11.97%，称较此前 SOTA 低 3.1–3.5×；但逐模型拟合的 SweetSpot 仍为 1.84%。",
+   "value": "能效从\"事后测量\"变成\"部署前可推导\"，可用于容量规划。",
+   "analysis": {
+    "source": "hermes-cron",
+    "scope": "abstract+introduction",
+    "label": "Hermes 速读",
+    "model": "hermes-daily-report",
+    "promptVersion": "hermes-cron-md-v1",
+    "generatedAt": "2026-11-03T21:30:24.000Z",
+    "keyContribution": "推导计算与访存复杂度闭式解，覆盖 MHA/GQA",
+    "agentChange": "prefill 与 decode 分建 KV-cache 项与下一 token 项，用 13 个 dense LLM 的 H100 trace 拟合四参数。",
+    "selfEvolution": null,
+    "evidence": [
+     "R²=0.969、MAPE 11.97%，称较此前 SOTA 低 3.1–3.5×；但逐模型拟合的 SweetSpot 仍为 1.84%。",
+     "单组系数跨 13 个 LLM、6 个家族通用，免逐模型校准",
+     "从定律直接解析出每 token 能耗最优的输出长度"
+    ],
+    "faq": {
+     "problem": "用架构超参推出推理能耗闭式定律，4 参数一次拟合 R²=0.969。",
+     "mechanism": "prefill 与 decode 分建 KV-cache 项与下一 token 项，用 13 个 dense LLM 的 H100 trace 拟合四参数。",
+     "agentChange": "prefill 与 decode 分建 KV-cache 项与下一 token 项，用 13 个 dense LLM 的 H100 trace 拟合四参数。",
+     "support": "R²=0.969、MAPE 11.97%，称较此前 SOTA 低 3.1–3.5×；但逐模型拟合的 SweetSpot 仍为 1.84%。",
+     "rsi": "",
+     "limitation": ""
+    },
+    "limitation": "",
+    "confidence": "medium",
+    "verificationStatus": "abstract-only",
+    "editorialRank": 11,
+    "editorialScore": 74,
+    "editorialTier": "skim",
+    "recommendationReason": "能效从\"事后测量\"变成\"部署前可推导\"，可用于容量规划。"
+   }
+  },
+  {
+   "id": "2611.02341",
+   "version": 1,
+   "title": "AgiWorld: An Agentic Video World Model for Building Persistent Worlds",
+   "abstract": "agent 规划、视频世界模型渲染，单图一句话长出持久世界。",
+   "authors": [],
+   "published": "2026-11-03T04:00:00.000Z",
+   "updated": "2026-11-03T04:00:00.000Z",
+   "categories": [
+    "cs.AI",
+    "cs.LG",
+    "cs.CL",
+    "cs.CV"
+   ],
+   "primaryCategory": "cs.AI",
+   "link": "https://arxiv.org/abs/2611.02341",
+   "pdf": "https://arxiv.org/pdf/2611.02341",
+   "announceType": "new",
+   "summary": "agent 规划、视频世界模型渲染，单图一句话长出持久世界。",
+   "topic": "世界模型与视频生成",
+   "comments": "",
+   "links": [
+    "https://arxiv.org/abs/2611.02341"
+   ],
+   "hotScore": 74,
+   "scoreParts": {
+    "relevance": 66,
+    "evidence": 70,
+    "noveltyClaim": 62,
+    "actionability": 64,
+    "reliability": 62,
+    "freshness": 96,
+    "personalMatch": 80
+   },
+   "reason": "持久性来自闭环与记忆，而不是把视频模型做得更大。",
+   "repository": null,
+   "motivation": "现有世界模型要用户逐 chunk 手给相机轨迹和文本 prompt。",
+   "coreProblem": "视锥外内容全靠生成先验，长 rollout 中遮挡与几何漂移不断累积。",
+   "contributions": [
+    "AgiWorld：agent 高层规划 + 视频世界模型执行的闭环",
+    "AgiWorld-Agent：维护已确认/待想象元素的持久世界状态",
+    "AgiWorld-WM：遮挡感知历史选择 + 几何可靠性记忆维护"
+   ],
+   "innovations": [
+    "把世界构建写成 plan-generate-replan 闭环，而非低层控制",
+    "点云空间记忆回灌 agent，两层共享同一世界状态",
+    "记忆按表面可见性与几何可靠度检索，不按时间远近"
+   ],
+   "method": "导演把下一阶段解成 metric 相机轨迹 + 结构化 prompt；WM 每 5 s chunk 自回归生成，深度写入点云记忆，坏 chunk 重生成。",
+   "results": "World Explore 平移误差 1.05 m vs 1.32 m、FID 35.37 vs 42.73；DL3DV FID 21.74 vs 25.54；去掉两个记忆模块末 10 s FID 51.84→57.74。",
+   "value": "持久性来自闭环与记忆，而不是把视频模型做得更大。",
+   "analysis": {
+    "source": "hermes-cron",
+    "scope": "abstract+introduction",
+    "label": "Hermes 速读",
+    "model": "hermes-daily-report",
+    "promptVersion": "hermes-cron-md-v1",
+    "generatedAt": "2026-11-03T21:30:24.000Z",
+    "keyContribution": "AgiWorld：agent 高层规划 + 视频世界模型执行的闭环",
+    "agentChange": "导演把下一阶段解成 metric 相机轨迹 + 结构化 prompt；WM 每 5 s chunk 自回归生成，深度写入点云记忆，坏 chunk 重生成。",
+    "selfEvolution": null,
+    "evidence": [
+     "World Explore 平移误差 1.05 m vs 1.32 m、FID 35.37 vs 42.73；DL3DV FID 21.74 vs 25.54；去掉两个记忆模块末 10 s FID 51.84→57.74。",
+     "点云空间记忆回灌 agent，两层共享同一世界状态",
+     "记忆按表面可见性与几何可靠度检索，不按时间远近"
+    ],
+    "faq": {
+     "problem": "agent 规划、视频世界模型渲染，单图一句话长出持久世界。",
+     "mechanism": "导演把下一阶段解成 metric 相机轨迹 + 结构化 prompt；WM 每 5 s chunk 自回归生成，深度写入点云记忆，坏 chunk 重生成。",
+     "agentChange": "导演把下一阶段解成 metric 相机轨迹 + 结构化 prompt；WM 每 5 s chunk 自回归生成，深度写入点云记忆，坏 chunk 重生成。",
+     "support": "World Explore 平移误差 1.05 m vs 1.32 m、FID 35.37 vs 42.73；DL3DV FID 21.74 vs 25.54；去掉两个记忆模块末 10 s FID 51.84→57.74。",
+     "rsi": "",
+     "limitation": ""
+    },
+    "limitation": "",
+    "confidence": "medium",
+    "verificationStatus": "abstract-only",
+    "editorialRank": 12,
+    "editorialScore": 74,
+    "editorialTier": "skim",
+    "recommendationReason": "持久性来自闭环与记忆，而不是把视频模型做得更大。"
+   }
+  }
+ ],
+ "analysisMeta": {
+  "status": "generated",
+  "provider": "Hermes Cron",
+  "model": "hermes-daily-report",
+  "scope": "arXiv abstracts + Hermes daily digest"
+ },
+ "dailyChanges": {
+  "status": "ready",
+  "comparedWith": "2026-11-02",
+  "newCount": 12,
+  "updatedCount": 0,
+  "repositoryAddedCount": 0,
+  "message": "与 2026-11-02 快照比较"
+ },
+ "sourceUpdatedAt": "2026-11-03T21:30:24.000Z",
+ "latestPaperAt": "2026-11-03T04:00:00.000Z",
+ "totalMatched": 12,
+ "source": "arXiv API",
+ "coverageStatus": "complete",
+ "sourceRuns": [
+  {
+   "name": "hermes-cron",
+   "status": "complete",
+   "candidates": 12
+  }
+ ],
+ "queryVersion": "hermes-cron-v1",
+ "taxonomyVersion": "hermes-topics-v1",
+ "scoreVersion": "hermes-score-v1",
+ "promptVersion": "hermes-cron-md-v1",
+ "scopeVersion": "hermes-scope-v1",
+ "historyDays": 64,
+ "trends": {
+  "status": "accumulating",
+  "days": 64,
+  "minimumDays": 15,
+  "message": "已积累 64/15 个每日快照。先用边界快照确定 first-seen，再比较两个互不重叠的 7 日窗口。"
+ },
+ "fetchedAt": "2026-11-03T21:30:24.000Z",
+ "snapshotDay": "2026-11-03",
+ "historical": true
+}
